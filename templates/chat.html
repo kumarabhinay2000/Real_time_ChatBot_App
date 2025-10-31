@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Welcome {{ username }}</h2>
+    <div id="chat-box" style="height:400px; overflow-y:scroll; border:1px solid #ddd; padding:10px;"></div>
+
+    <input type="text" id="message" placeholder="Type your message..." class="form-control mt-2"/>
+    <button id="send-btn" class="btn btn-primary mt-2">Send</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.5.0/socket.io.min.js"></script>
+<script>
+    const socket = io();
+    const username = "{{ username }}";
+    const room = "General";
+    const chatBox = document.getElementById('chat-box');
+    const msgInput = document.getElementById('message');
+
+    // Join room
+    socket.emit('join', { 'username': username, 'room': room });
+
+    // Listen for incoming messages
+    socket.on('message', function(data) {
+        const messageElem = document.createElement('p');
+
+        // Style system messages differently
+        if (data.username === 'System') {
+            messageElem.style.color = 'gray';
+            messageElem.style.fontStyle = 'italic';
+        }
+
+        messageElem.innerHTML = `<strong>${data.username}:</strong> ${data.msg}`;
+        chatBox.appendChild(messageElem);
+
+        // Smooth scroll to bottom
+        chatBox.scrollTo({
+            top: chatBox.scrollHeight,
+            behavior: 'smooth'
+        });
+    });
+
+    // Send message function
+    function sendMessage() {
+        const msg = msgInput.value.trim();
+        if (msg !== "") {
+            socket.emit('send_message', { 'username': username, 'room': room, 'msg': msg });
+            msgInput.value = '';
+        }
+    }
+
+    // Button click
+    document.getElementById('send-btn').onclick = sendMessage;
+
+    // Press Enter to send
+    msgInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            sendMessage();
+        }
+    });
+</script>
+{% endblock %}

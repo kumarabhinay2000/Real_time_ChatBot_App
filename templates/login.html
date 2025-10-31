@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+{% block content %}
+<div class="login-container">
+    <div class="login-card animate__animated animate__fadeInDown">
+        <h2 class="text-center mb-4">Login</h2>
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            <div class="mb-3">
+                {{ form.username.label(class="form-label") }}
+                {{ form.username(class="form-control form-control-lg") }}
+            </div>
+            <div class="mb-3">
+                {{ form.password.label(class="form-label") }}
+                {{ form.password(class="form-control form-control-lg") }}
+            </div>
+            <div class="d-grid gap-2">
+                {{ form.submit(class="btn btn-primary btn-lg btn-block") }}
+            </div>
+        </form>
+        <p class="text-center mt-3">Don't have an account? <a href="{{ url_for('register') }}">Register</a></p>
+    </div>
+</div>
+
+{% endblock %}

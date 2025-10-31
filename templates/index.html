@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+/* Animated gradient background */
+body {
+    background: linear-gradient(270deg, #ff7e5f, #feb47b, #86a8e7, #91eae4);
+    background-size: 800% 800%;
+    animation: gradientBG 15s ease infinite;
+    transition: 0.5s;
+}
+
+@keyframes gradientBG {
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* Landing container */
+.landing-container {
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    animation: fadeIn 2s ease forwards;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(-30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Buttons styling */
+.landing-btn {
+    margin: 10px;
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.landing-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+}
+
+/* Footer animation */
+footer {
+    animation: fadeIn 2s ease forwards;
+}
+</style>
+
+<div class="landing-container">
+    <h1 class="display-3 mb-4">Welcome to <span style="color:#ffd700;">Real-Time Chat App</span></h1>
+    <p class="lead mb-5" style="font-size:1.5rem;">Connect instantly. Chat anywhere. Make friends globally.</p>
+    <div>
+        <a href="{{ url_for('login') }}" class="btn btn-warning landing-btn">Login</a>
+        <a href="{{ url_for('register') }}" class="btn btn-info landing-btn">Register</a>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-white mt-5 py-4">
+    <div class="container text-center">
+        <p>Developed by <strong>Abhinay Kumar</strong> | Email: <a href="mailto:kumarabhinay847@gmail.com" class="text-warning">kumarabhinay847@gmail.com</a></p>
+        <p>Location: Gurugram, Haryana.</p>
+
+        <div class="mb-2">
+            <a href="https://github.com/kumarabhinay2000" target="_blank" class="text-white me-3">
+                <i class="bi bi-github" style="font-size:1.3rem;"></i> GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/abhinay-kumar-aa0988356/" target="_blank" class="text-white me-3">
+                <i class="bi bi-linkedin" style="font-size:1.3rem;"></i> LinkedIn
+            </a>
+            
+        </div>
+
+        <p class="mb-0">&copy; 2025 Abhinay Kumar. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<!-- Optional: Bootstrap Icons CDN for social icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+{% endblock %}

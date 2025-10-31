@@ -1,0 +1,20 @@
+/* Light Theme */
+body {
+    background-color: #569ade;
+    color: #030e18;
+    transition: background-color 0.5s, color 0.5s; /* smooth transition */
+}
+
+.navbar {
+    transition: background-color 0.5s;
+}
+
+.btn {
+    transition: background-color 0.3s, color 0.3s;
+}
+
+#chat-box {
+    transition: background-color 0.5s, color 0.5s;
+    background-color: #f0e9e9;
+    color: #212529;
+}

@@ -1,0 +1,21 @@
+/* Dark Theme */
+body {
+    background-color: #117bd1;
+    color: #e0e0e0;
+    transition: background-color 0.5s, color 0.5s;
+}
+
+.navbar {
+    background-color: #e61a1a !important;
+    transition: background-color 0.5s;
+}
+
+.btn {
+    transition: background-color 0.3s, color 0.3s;
+}
+
+#chat-box {
+    background-color: #dccaca;
+    color: #e0e0e0;
+    transition: background-color 0.5s, color 0.5s;
+}
